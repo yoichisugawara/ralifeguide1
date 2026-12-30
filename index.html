@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="関節リウマチ患者向けの関節保護・リウマチ体操・スプリント・自助具の総合ガイド。キーワード・部位・生活動作で検索可能。">
+<title>関節リウマチ 関節保護総合ガイド</title>
+<style>
+:root {
+    --primary: #2c7a7b;
+    --primary-light: #e6fffa;
+    --primary-dark: #234e52;
+    --accent: #ed8936;
+    --accent-light: #fffaf0;
+    --success: #38a169;
+    --success-light: #f0fff4;
+    --info: #3182ce;
+    --info-light: #ebf8ff;
+    --danger: #e53e3e;
+    --danger-light: #fff5f5;
+    --purple: #805ad5;
+    --purple-light: #fef5ff;
+    --bg: #f7fafc;
+    --card-bg: #ffffff;
+    --text: #2d3748;
+    --text-muted: #718096;
+    --border: #e2e8f0;
+    --shadow: 0 1px 3px rgba(0,0,0,0.1);
+    --radius: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: "Noto Sans JP", "Hiragino Sans", "Meiryo", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+}
+
+/* Header */
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(135deg, var(--primary) 0%, #319795 100%);
+    color: white;
+    padding: 12px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.app-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 8px 36px 8px 12px;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    outline: none;
+    background: rgba(255,255,255,0.95);
+    color: var(--text);
+}
+
+.search-box input::placeholder { color: var(--text-muted); }
+
+.search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.result-count {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    margin-top: 4px;
+    text-align: right;
+}
+
+/* Category filters */
+.filter-bar {
+    position: sticky;
+    top: 58px;
+    z-index: 90;
+    background: var(--bg);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+
+.filter-btn {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    background: var(--card-bg);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* Sub filters */
+.sub-filter-bar {
+    display: flex;
+    gap: 6px;
+    padding: 6px 12px;
+    overflow-x: auto;
+    background: #edf2f7;
+    border-bottom: 1px solid var(--border);
+}
+.sub-filter-btn {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border: 1px solid #cbd5e0;
+    border-radius: 12px;
+    background: white;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+.sub-filter-btn:hover { border-color: var(--info); color: var(--info); }
+.sub-filter-btn.active { background: var(--info); color: white; border-color: var(--info); }
+
+/* Layout */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* Quick Reference Banner */
+.quickref-banner {
+    background: linear-gradient(90deg, var(--primary-light), #e6fffa);
+    border: 1.5px solid #81e6d9;
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 16px;
+}
+.quickref-banner h2 {
+    font-size: 1.05rem;
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.quickref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+}
+.quickref-item {
+    background: white;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    border-left: 3px solid var(--primary);
+}
+.quickref-item strong { color: var(--primary-dark); font-size: 0.85rem; }
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 480px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .app-title { font-size: 1rem; }
+}
+
+.guide-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.guide-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); transform: translateY(-1px); }
+.guide-card.hidden { display: none; }
+
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+.card-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: var(--primary-light);
+    border-radius: 8px;
+    padding: 4px;
+}
+.card-title-wrap { flex: 1; }
+.card-title {
+    font-size: 1rem;
+    color: var(--primary-dark);
+    font-weight: 700;
+    line-height: 1.3;
+}
+.card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+}
+.tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+.tag.principle { background: var(--primary-light); color: var(--primary-dark); }
+.tag.hand { background: var(--purple-light); color: #553c9a; }
+.tag.upper { background: var(--info-light); color: #2c5282; }
+.tag.lower { background: var(--success-light); color: #276749; }
+.tag.spine { background: #fed7d7; color: #9b2c2c; }
+.tag.daily { background: var(--accent-light); color: #7c2d12; }
+.tag.deformity { background: #fef3c7; color: #92400e; }
+.tag.exercise { background: #d1fae5; color: #065f46; }
+.tag.splint { background: #dbeafe; color: #1e40af; }
+.tag.selfhelp { background: #fce7f3; color: #9d174d; }
+.tag.quickref { background: #e0e7ff; color: #3730a3; }
+
+.card-summary {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.card-detail { display: none; }
+.guide-card.expanded .card-detail { display: block; }
+
+.why-box, .alt-box, .mechanism-box, .product-box, .point-box {
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 6px;
+    font-size: 0.85rem;
+}
+.why-box {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+}
+.why-box strong { color: #c05621; }
+.mechanism-box {
+    background: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    margin-top: 4px;
+}
+.mechanism-box strong { color: #b45309; }
+.alt-box {
+    background: var(--success-light);
+    border-left: 3px solid var(--success);
+}
+.alt-box strong { color: #276749; }
+.product-box {
+    background: var(--info-light);
+    border-left: 3px solid var(--info);
+}
+.product-box strong { color: #2b6cb0; }
+.point-box {
+    background: var(--purple-light);
+    border-left: 3px solid var(--purple);
+}
+.point-box strong { color: #6b46c1; }
+
+.toggle-btn {
+    align-self: flex-start;
+    padding: 5px 12px;
+    border: 1px solid var(--primary);
+    border-radius: 14px;
+    background: white;
+    color: var(--primary);
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-top: 2px;
+}
+.toggle-btn:hover { background: var(--primary-light); }
+
+/* Section headers inside grid */
+.section-header {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+}
+.section-header h2 {
+    font-size: 1.15rem;
+    color: var(--primary-dark);
+    background: var(--primary-light);
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Exercise mini cards */
+.exercise-mini {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    grid-column: 1 / -1;
+}
+.exercise-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+}
+.exercise-card h4 {
+    font-size: 0.95rem;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+}
+.exercise-steps {
+    font-size: 0.85rem;
+    padding-left: 18px;
+    color: var(--text);
+}
+.exercise-steps li { margin-bottom: 3px; }
+
+/* Quickref table */
+.quickref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    grid-column: 1 / -1;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+.quickref-table th, .quickref-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+.quickref-table th {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+.quickref-table tr:nth-child(even) { background: #f8fafc; }
+
+/* Footer */
+.app-footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+}
+
+/* Highlight */
+mark {
+    background: #fef08a;
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+/* No results */
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* Print */
+@media print {
+    .app-header, .filter-bar, .sub-filter-bar, .toggle-btn { display: none; }
+    .guide-card { break-inside: avoid; page-break-inside: avoid; }
+    .card-detail { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+    <div class="header-top">
+        <div class="app-title">関節リウマチ 関節保護総合ガイド</div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="キーワード・部位・動作で検索...（例：手首 入浴 スプリント）" autocomplete="off">
+            <span class="search-icon">🔍</span>
+        </div>
+    </div>
+    <div class="result-count" id="resultCount">全項目を表示中</div>
+</header>
+
+<nav class="filter-bar" id="categoryFilters">
+    <button class="filter-btn active" data-cat="all">すべて</button>
+    <button class="filter-btn" data-cat="principle">基本原則</button>
+    <button class="filter-btn" data-cat="hand">手指・手首</button>
+    <button class="filter-btn" data-cat="upper">肩・肘</button>
+    <button class="filter-btn" data-cat="lower">下肢</button>
+    <button class="filter-btn" data-cat="spine">脊柱</button>
+    <button class="filter-btn" data-cat="daily">生活動作</button>
+    <button class="filter-btn" data-cat="deformity">変形別</button>
+    <button class="filter-btn" data-cat="exercise">体操</button>
+    <button class="filter-btn" data-cat="splint">スプリント・装具</button>
+    <button class="filter-btn" data-cat="selfhelp">自助具・福祉用具</button>
+    <button class="filter-btn" data-cat="quickref">クイック参照</button>
+</nav>
+
+<nav class="sub-filter-bar" id="subFilters" style="display:none;"></nav>
+
+<main class="main-container">
+
+<!-- クイックリファレンス -->
+<div id="quickref-section">
+    <div class="quickref-banner">
+        <h2>📋 クイックリファレンス</h2>
+        <div class="quickref-grid">
+            <div class="quickref-item"><strong>基本原則</strong><br>大関節を使う・両手で行う・30分ごと休憩・炎症時は冷やす</div>
+            <div class="quickref-item"><strong>手指・手首</strong><br>指腹つまみ・手のひら全体で持つ・尺側偏位避ける・リストサポーター</div>
+            <div class="quickref-item"><strong>肩・肘</strong><br>高い位置の物はリーチャー・重いものは体に寄せる・捻り避ける</div>
+            <div class="quickref-item"><strong>下肢</strong><br>階段は登り良い側から・杖やインソール活用・甲高幅広の靴</div>
+            <div class="quickref-item"><strong>脊柱</strong><br>首はまっすぐ・枕は低め・前屈・回旋避ける・やや固めのマットレス</div>
+            <div class="quickref-item"><strong>入浴</strong><br>シャワーチェア・バスボード・ぬるめ20分・滑り止めマット</div>
+            <div class="quickref-item"><strong>体操</strong><br>1日1〜2回・各5〜10回・痛み強い関節はとばす・頚椎運動はしない</div>
+            <div class="quickref-item"><strong>自助具</strong><br>オープナー・太柄食器・リーチャー・ソックスエイド・滑り止めシート</div>
+        </div>
+    </div>
+
+    <table class="quickref-table" id="quickrefTable">
+        <thead>
+            <tr><th>場面</th><th>避ける動作</th><th>推奨する工夫</th><th>関連自助具・装具</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>荷物の持ち運び</td><td>指でつかむ・片手で重いもの</td><td>両手で持つ・リュック・カート・肘・肩で支える</td><td>リュックサック・ショルダーバッグ・キャリーバッグ</td></tr>
+            <tr><td>調理（包丁・鍋）</td><td>手首を尺側に寄せる・片手鍋</td><td>両手鍋・UDグリップ包丁・まな板バー・カット済み食品</td><td>UDグリップ包丁・シリコントング・両手鍋・お盆</td></tr>
+            <tr><td>食事</td><td>細い柄の食器・指尖つまみ</td><td>太柄スプーン・両手持ちコップ・軽量食器・指腹つまみ</td><td>太柄スプーン・曲げられるフォーク・箸ぞうくん・食器すべり止め</td></tr>
+            <tr><td>開封（瓶・ペットボトル）</td><td>指先で強く握る・無理に回す</td><td>オープナー・滑り止めシート・タオルを巻く</td><td>ペットボトルオープナー・マルチオープナー・滑り止めシート</td></tr>
+            <tr><td>掃除・洗濯</td><td>雑巾絞り・高所への手の届き</td><td>使い捨てシート・ハンディクリーナー・リーチャー・座って作業</td><td>ハンディクリーナー・リーチャー・伸縮式物干し・使い捨てホコリ取りシート</td></tr>
+            <tr><td>入浴</td><td>立ったまま長時間・浴槽から急に立つ</td><td>シャワーチェア・バスボード・ぬるめ20分・レバー式蛇口</td><td>シャワーチェア・バスボード・浴槽用手すり・長柄洗体ブラシ・滑り止めマット</td></tr>
+            <tr><td>就寝・起床</td><td>高い枕・柔らかすぎるマットレス・布団生活</td><td>低めの枕（中央くぼみ）・やや固めマットレス・ベッド・仰向け</td><td>頚椎支持型枕・体圧分散マットレス・ベッド用手すり・補高マット</td></tr>
+            <tr><td>仕事（PC・書字）</td><td>長時間マウス操作・前屈姿勢・細いペン</td><td>30分ごと休憩・トラックボール・ペン太軸・モニター目の高さ</td><td>垂直型エルゴノミクスマウス・トラックボール・グリップ付き太軸ペン・ノートPCスタンド</td></tr>
+            <tr><td>更衣</td><td>深くかがむ・ボタンを指先だけで</td><td>ソックスエイド・ボタンエイド・着衣エイド・座って靴下を履く</td><td>ソックスエイド・ボタンエイド・着衣エイド・ブーツジャック・ストッキングエイド</td></tr>
+            <tr><td>排泄・トイレ</td><td>和式便所・低い便座・立ち上がり無理</td><td>洋式トイレ・便座補高・手すり・温水洗浄便座</td><td>便座用補高・ポータブルトイレ・手すり・温水洗浄便座</td></tr>
+            <tr><td>移動・歩行</td><td>不整地・長時間歩行・重い荷物片手</td><td>杖・歩行器・シルバーカー・インソール・段差注意</td><td>フォアアームクラッチ・シルバーカー・リウマチ靴・インソール</td></tr>
+            <tr><td>手指変形予防</td><td>尺側への動き・PIP過伸展・強い握力</td><td>手首サポーター・リングスプリント・指腹つまみ・手のひらで持つ</td><td>リストサポーター・リングスプリント・MUDスプリント・母指CM装具</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="cards-grid" id="cardsGrid">
+
+<!-- Section: 基本原則 -->
+<div class="section-header" data-cats="principle"><h2>📌 基本原則</h2></div>
+
+<div class="guide-card" data-cats="principle" data-keywords="大きな関節 小さな関節 筋肉 負荷 分散 荷物 バッグ" data-parts="肩 肘 手首 手指 股関節 膝 足関節" data-activities="荷物運び 買い物">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">大きな関節・大きな筋肉を使う</div>
+            <div class="card-meta">
+                <span class="tag principle">基本原則</span>
+                <span class="tag upper">肩・肘</span>
+                <span class="tag hand">手指</span>
+                <span class="tag lower">下肢</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">荷物は指で持たず、肘や肩で支える。肩から掛けられるバッグを活用。重いものは両手で持つ。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 指や手首など小さな関小さな関節は負担に弱く、変形しやすいため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 手指MP関節は掌側の関節包が薄く、炎症による滑膜炎で関節包が弛緩すると、伸筋腱が尺骨側にシフトしやすい。小さな関節に体重や荷重が集中すると、関節面の破壊が進行しやすい。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> リュックサックやショルダーバッグで両肩に分散。買い物はカートやキャリーバッグを使用。重い鍋は前腕で抱えるように運ぶ。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="principle" data-keywords="両手 分散 鍋 マグカップ 茶碗 食器 運搬" data-parts="手首 手指" data-activities="調理 食事 荷物運び">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">両手で行う</div>
+            <div class="card-meta">
+                <span class="tag principle">基本原則</span>
+                <span class="tag hand">手指</span>
+                <span class="tag daily">生活動作</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">鍋は両手手手鍋を使用し、鍋つかみは両手にはめる。マグカップや茶碗は両手で持つ。重い食器は両手で運ぶ。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 負荷を分散し、片側の関節への負担を減らせるため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 片手での把持では、手関節にかかるモーメント（回転力）が大きく、特に尺側への偏位力が増大する。両手で支えることでモーメントを相殺し、関節面への偏荷重を防ぐ。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 片手鍋→両手鍋に買い替え。マグカップは両手で包むように持つ。お盆を使って両手で運搬。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="principle" data-keywords="休息 休憩 30分 疲れ 痛み 翌日" data-parts="全身" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">休息を挟む</div>
+            <div class="card-meta">
+                <span class="tag principle">基本原則</span>
+                <span class="tag daily">生活動作</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">30分を目安に休憩を取る。翌日に疲れや痛みが残らない程度に調整。長時間同一姿勢を避ける。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 持続的な筋収縮は疲労の原因となり、炎症を悪化させるため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 長時間の筋収縮により局所血流が低下し、乳酸などの代謝産物が蓄積すると疼痛増敏が生じる。また、持続的な負荷は滑膜炎を悪化させ、関節包の弛緩を促進する。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> タイマーを使って30分ごとにアラーム。家事は前の晩に準備して翌日は軽めに。座ったままできる作業を増やす。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="principle" data-keywords="冷やす 冷湿布 温める 炎症 腫れ 熱感 血管" data-parts="手首 手指 膝 足関節" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">炎症時は冷やす</div>
+            <div class="card-meta">
+                <span class="tag principle">基本原則</span>
+                <span class="tag hand">手指</span>
+                <span class="tag lower">下肢</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">腫れや熱感がある関節は冷湿布で冷やす。冷房の風が直接当たらないよう保温。炎症時に温めるのは避ける。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 炎症がある関節を温めると腫れや痛みが増強するため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 炎症時には血管透過性が亢進し、温熱刺激により血管拡張が進み、関節腔内への液体漏出が増加して腫脹が増強する。冷湿布は血管収縮を促し、炎症性介在物質の拡散を抑制する。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 冷蔵庫で冷やしたゲルパックをタオルで包んで使用。冷房の風が当たる場所では薄手の長袖を着用。朝のこわばり時は入浴前に軽い運動で体温め。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<!-- Section: 手指・手首 -->
+<div class="section-header" data-cats="hand"><h2>✋ 手指・手首</h2></div>
+
+<div class="guide-card" data-cats="hand" data-keywords="指腹つまみ 指尖つまみ つまむ ピンチ ボタン 書字" data-parts="手指 PIP DIP MP" data-activities="食事 書字 ボタン掛け">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">指腹つまみを心がける</div>
+            <div class="card-meta">
+                <span class="tag hand">手指</span>
+                <span class="tag deformity">変形予防</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">物をつまむ時は指先ではなく、指腹（指の腹）を使う。指尖つまみはPIP関節に過伸展力がかかるため避ける。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 指尖つまみはPIP関節を過伸展させ、スワンネック変形を助長するため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 指尖つまみではDIP関節が屈曲し、PIP関節が過伸展する力が加わる。これが繰り返されると、掌側板が弛緩し、伸筋腱の側副靭帯が短縮してスワンネック変形が進行する。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> ボタン掛けはボタンエイドを使用。書字はグリップ付き太軸ペン。食器は太柄スプーン・フォーク。スマホはスマホリングで片手操作を避ける。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="hand" data-keywords="手のひら 把持 握る 荷物 重い 鍋 手首中立" data-parts="手首 手指 MP" data-activities="荷物運び 調理">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">手のひら全体を使う</div>
+            <div class="card-meta">
+                <span class="tag hand">手指</span>
+                <span class="tag principle">基本原則</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">指の代わりに手のひら全体を使って物を持つ。手首は中立位に保ち、尺側への動きを避ける。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 指だけで把持するとMP関節に脱臼力が集中するため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 指での把持ではMP関節に加わるせん断力が大きく、特に尺側への偏位力が増大する。手のひら全体で支えることで荷重を分散し、MP関節の安定性を高める。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 重いものは前腕で抱えるように運ぶ。リストサポーターで手首を支持。両手鍋を使用。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="hand" data-keywords="尺側偏位 小指側 尺屈 手首 偏位 脱臼 リストサポーター" data-parts="手首 手指 MP" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">尺側偏位を避ける</div>
+            <div class="card-meta">
+                <span class="tag hand">手指</span>
+                <span class="tag deformity">変形予防</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">手首や手指を小指側に曲げる動作を避ける。ドアノブを回す時も手のひら全体で押すようにする。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 尺側への動きはMP関節の尺側脱臼を促進するため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 滑膜炎によりMP関節の掌側関節包が弛緩し、伸筋腱が尺骨側にシフトする。MP関節頭の解剖学的非対称性（尺骨側が大きい）により、伸筋腱は自然に尺骨側へ滑りやすい。握力のかかる動作で小指側への偏位力が加わると、尺側脱臼を促進する。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 手首サポーター（リストサポーター）の着用。MUDスプリント（軟性・硬性）の使用。ドアノブはレバーハンドル式に交換。ペットボトルはオープナーを使用。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="hand" data-keywords="布巾 絞る キッチンペーパー 使い捨て 掃除 雑巾" data-parts="手首 手指" data-activities="掃除 調理">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">布巾の絞りを避ける</div>
+            <div class="card-meta">
+                <span class="tag hand">手指</span>
+                <span class="tag daily">生活動作</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">布巾を強く絞る動作は手関節に大きな負荷をかける。キッチンペーパーや使い捨てシートを活用する。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 布巾の絞りは手関節の強い掌屈・尺偏位を伴い、MP関節への脱臼力を増大させるため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 布巾の絞り動作では、手関節が掌屈・尺屈位に固定され、手指の屈筋群が強く収縮する。この状態でMP関節に加わる尺側へのせん断力が増大し、関節包の弛緩を促進する。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 雑巾→キッチンペーパーまたは使い捨てホコリ取りシート。床の拭き掃除は軽くなでるだけで汚れを吸着するモップタイプ。食器は食器洗浄機を活用。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="hand" data-keywords="スマホ スマートフォン 長時間 手首 指 操作 ホルダー" data-parts="手首 手指 頚椎" data-activities="仕事 就寝前">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">スマホの長時間操作を避ける</div>
+            <div class="card-meta">
+                <span class="tag hand">手指</span>
+                <span class="tag spine">頚椎</span>
+                <span class="tag daily">生活動作</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">スマホは手首を尺側に偏らせる操作が多い。卓上ホルダーやスマホリングを活用し、首を前屈させない。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> スマホ操作は手首の尺側偏位と頚椎の前屈を促進するため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 片手でのスマホ操作では、手首が自然と尺屈位になり、親指の過度な使用でMP関節に負荷がかかる。また、画面を見下ろす姿勢は頚椎を前屈させ、環軸椎亜脱臼のリスクを増大させる。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 卓上ホルダーで目の高さに設置。スマホリングで落下防止と把持安定化。音声入力を活用。30分ごとに休憩。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="hand" data-keywords="マウス パソコン PC 長時間 手首 腱鞘炎 トラックボール" data-parts="手首 手指 肩" data-activities="仕事">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">パソコンの長時間マウス操作を避ける</div>
+            <div class="card-meta">
+                <span class="tag hand">手指</span>
+                <span class="tag upper">肩</span>
+                <span class="tag daily">生活動作</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">マウス操作は手首の尺側偏位を持続的に加える。トラックボールや垂直型エルゴノミクスマウスを活用する。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> マウス操作は手首を尺屈位に保ち、MP関節への脱臼力を持続的に加えるため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 通常のマウスでは手首が内旋・尺屈位に固定され、伸筋腱に持続的な張力がかかる。これにより遠位橈尺関節の滑膜炎が悪化し、尺骨頭の背側亜脱臼を促進する。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> トラックボール（親指操作タイプ）または垂直型エルゴノミクスマウス。手首サポート付きキーボード。ノートPCスタンドで画面を目の高さに。30分ごとに立ち上がりストレッチ。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<!-- Section: 肩・肘 -->
+<div class="section-header" data-cats="upper"><h2>💪 肩・肘</h2></div>
+
+<div class="guide-card" data-cats="upper" data-keywords="肩 高い位置 戸棚 リーチャー リュック バッグ 荷物" data-parts="肩 肘" data-activities="荷物運び 掃除 更衣">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">高い位置の物はリーチャーで取る</div>
+            <div class="card-meta">
+                <span class="tag upper">肩・肘</span>
+                <span class="tag selfhelp">自助具</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">戸棚の物は最小限の動きで届くよう配置。遠くの物は体を近づけて取る。バッグはハンド→ショルダー→リュックの順で負担が少ない。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 上げた状態での重量物把持は肩関節への負担が大きいため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 肩関節は浅い関節窩を持つため、上腕骨頭の前方半脱臼リスクがある。RAでは肩峰下滑液包炎が生じやすく、上腕骨頭の下方半脱臼を伴うことがある。肩を90度以上挙上した状態での荷重は回旋筋腱板への負担が大きい。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 戸棚の高さを調整し、手前に物を置く。リーチャーで遠くの物を取る。重いものはテーブルの上で作業。ショルダーバッグやリュックサックで両肩に分散。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="upper" data-keywords="肘 捻る 回内 回外 レバー 蛇口 ドアノブ 前腕" data-parts="肘 手首" data-activities="調理 入浴 全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">捻る動きを避ける</div>
+            <div class="card-meta">
+                <span class="tag upper">肩・肘</span>
+                <span class="tag hand">手首</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">捻る動きはなるべく避ける。長柄レバー（蛇口・ドアノブ）を活用。重いものは前腕で支える。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 捻力は肘や手首への負担が大きく、炎症を誘発しやすいため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 肘関節の回旋運動は遠位橈尺関節で行われるが、RAでは橈骨頭の破壊や不安定化が生じやすい。捻る動作は遠位橈尺関節にせん断力を加え、伸筋腱の摩耗を促進する。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 蛇口はレバーハンドル式に交換。ドアノブはプッシュ式やレバー式に。ペットボトルの蓋は蓋開け器具を使用。包丁はUDグリップ包丁（角度調整可能）。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<!-- Section: 下肢 -->
+<div class="section-header" data-cats="lower"><h2>🦵 下肢</h2></div>
+
+<div class="guide-card" data-cats="lower" data-keywords="膝 股関節 しゃがむ 椅子 高さ 階段 杖" data-parts="股関節 膝 足関節" data-activities="移動 入浴 排泄">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">しゃがみ込みを避ける・椅子の高さを調節</div>
+            <div class="card-meta">
+                <span class="tag lower">下肢</span>
+                <span class="tag principle">基本原則</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">しゃがみ込みは避ける。椅子の高さは膝が90度になる高さに調節。階段は登りは良い側から、降りは痛む側から。不整地の歩行を避ける。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 深い屈曲や不整地での負荷は股・膝関節の変形と疼痛を増強するため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 膝関節は屈曲拘縮をきたしやすく、RAでは後方の関節包が短縮しやすい。深屈曲は関節軟骨への圧迫を増大させ、炎症を悪化させる。股関節は内転・内旋位で前方関節包が弛緩し、半脱臼リスクが増す。不整地では関節に予測不能な剪断力が加わる。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 椅子に座って作業（座面高40〜45cm目安）。拾い上げる時は「片足を後ろに出す」姿勢で腰を曲げる。階段には手すりを設置。杖は肘当て付き（フォアアームクラッチ）が安定。インソールで体重分散。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="lower" data-keywords="靴 インソール 足 外反母趾 ハンマートゥー 甲高 幅広" data-parts="足関節 足趾" data-activities="移動">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">足に合った靴とインソール</div>
+            <div class="card-meta">
+                <span class="tag lower">下肢</span>
+                <span class="tag selfhelp">自助具</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">甲が高く、幅広の靴を選ぶ。中敷き（インソール）で負担を分散。長時間の起立や歩行を避ける。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 靴による圧迫や負荷が足の変形を進行させやすいため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> RAでは足趾のMP関節に滑膜炎が生じやすく、外反母趾やハンマートゥーなどの変形が進行する。足関節では距骨洞の滑膜炎により前方疼痛や背屈制限が生じる。不適切な靴は変形した足趾に圧迫を加え、新たな疼痛源となる。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 甲が高く、幅広の靴を選択。インソールで縦アーチを支持。靴紐はゴム製のもので足の変化に対応。家の中ではサンダルより包まれる靴。義肢装具士（PO）に相談し、オーダーメイドのインソールも検討。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<!-- Section: 脊柱 -->
+<div class="section-header" data-cats="spine"><h2>🦴 脊柱</h2></div>
+
+<div class="guide-card" data-cats="spine" data-keywords="頚椎 首 まっすぐ 枕 低め 前屈 回旋 亜脱臼" data-parts="頚椎" data-activities="就寝 起床 読書">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">首をまっすぐ保つ・枕は低め</div>
+            <div class="card-meta">
+                <span class="tag spine">脊柱</span>
+                <span class="tag deformity">変形予防</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">首をまっすぐ保つ。読書は目の高さに合わせる。うつぶせや首をひねる姿勢を避ける。枕は低め・小さめ。柔らかすぎるマットレスは避ける。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 頚椎は亜脱臼リスクがあり、過度の屈曲で神経症状を誘発するため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> RAでは第1頚椎（環椎）と第2頚椎（軸椎）間の横靭帯が炎症により弛緩し、環軸椎前方亜脱臼（AAS）を生じるリスクがある。前屈や回旋運動で脊髄や延髄が圧迫され、四肢麻痺や呼吸障害をきたす危険性がある。頚椎カラーは鎮痛効果はあるが、亜脱臼の進行抑制効果は確認されていないため、動作の制限が重要。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 読書スタンドで本を目の高さに。スマホは目の高さまで持ち上げて見る。枕は中央がくぼんだ形状（オーダーメイド推奨）。就寝時は仰向けで、手を耳の横に置く休息姿勢。やや固めの体圧分散マットレス。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="spine" data-keywords="腰椎 腰 前屈 PC パソコン 和式 洋式 姿勢" data-parts="腰椎" data-activities="仕事 排泄">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">前屈姿勢を避ける・PCは目の高さに</div>
+            <div class="card-meta">
+                <span class="tag spine">脊柱</span>
+                <span class="tag daily">生活動作</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">うつむいた姿勢を長く続けない。PC画面は目の高さに。和式より洋式の生活を心がける。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 脊椎の関節にも炎症が起こり、前屈姿勢が負担となるため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 脊椎の椎間関節や椎弓根関節にも滑膜炎が生じ、椎体間の不安定化を招く。長時間の前屈姿勢は後縦靭帯や椎間板への負荷を増大させ、疼痛とこわばりを増強する。和式生活では膝関節の深屈曲が腰椎に代償的な負荷を加える。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> PCモニターは目の高さに合わせる台を使用。和式→洋式トイレに改造。畳の上に座椅子を使用。書類は斜めの読書台に置く。ノートPCスタンドで画面を高く。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<!-- Section: 生活動作 -->
+<div class="section-header" data-cats="daily"><h2>🏠 生活動作</h2></div>
+
+<div class="guide-card" data-cats="daily" data-keywords="調理 包丁 鍋 両手鍋 カット済み レンジ 食器洗浄機" data-parts="手首 手指 肩" data-activities="調理">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">調理の工夫</div>
+            <div class="card-meta">
+                <span class="tag daily">生活動作</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">包丁は柄に角度がついたものを使用。カット済み食品を活用。レンジ・食器洗浄機を活用。両手鍋を使用し、鍋つかみを両手にはめる。軽い食器を使い、両手で持つ。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 調理は手関節への負荷が大きく、反復動作で炎症を悪化させるため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 包丁での押し切り動作は手関節の尺側偏位力を増大させる。皮むきや泡立てなどの反復的な回内・回外運動は遠位橈尺関節に剪断力を加え、尺骨頭の背側亜脱臼を促進する。重い鍋の片手持ちは手関節背屈位での荷重となり、伸筋腱の摩耗を招く。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 包丁は柄が太く角度のついた「自助包丁」。皮むきは縦型ピーラー。調理器具はポリ袋に入れて使い捨て。食器は軽量磁器またはプラスチック。鍋つかみはシリコン製で滑りにくいもの。カット済み野菜・冷凍食品を活用。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="daily" data-keywords="入浴 シャワーチェア バスボード ぬるめ 20分 滑り止め レバー" data-parts="膝 股関節 手首 足関節" data-activities="入浴">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">入浴の工夫</div>
+            <div class="card-meta">
+                <span class="tag daily">生活動作</span>
+                <span class="tag lower">下肢</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">ぬるめのお湯で20分程度。シャワーチェアで座って入浴。バスボード・浴槽内台で安全に出入り。蛇口はレバー式に。滑り止めマットを使用。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 立ち上がり動作と滑りやすい床は転倒リスクが高く、膝・股関節への負担が大きいため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 浴槽からの立ち上がりは膝関節の深屈曲からの伸展が必要で、股関節にも大きな伸展トルクがかかる。RAでは筋力低下と関節不安定により、この動作で転倒リスクが高まる。浴室の滑りやすい床は、足関節の内反捻挫や大腿骨近位部骨折の危険性を増大させる。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> シャワーチェアに背もたれ付きを使用。バスボードで浴槽の縁を滑らかに。蛇口は温度調節付きレバー式。壁付けシャワーフックで両手が自由に。入浴後のリウマチ体操も効果的。介護保険の特定福祉用具購入対象になる場合あり。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="daily" data-keywords="就寝 起床 枕 マットレス 仰向け 7時間 8時間 布団 ベッド" data-parts="頚椎 腰椎 手首" data-activities="就寝 起床">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">就寝・起床の工夫</div>
+            <div class="card-meta">
+                <span class="tag daily">生活動作</span>
+                <span class="tag spine">脊柱</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">7〜8時間の睡眠・仰向けで就寝。枕は低め・小さめ・やや固めのマットレス。布団よりベッドを使用。手を耳の横に置く休息姿勢。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 不適切な寝具や長時間の前屈は頚椎・手関節への負担となるため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 高すぎる枕は頚椎を過度に前屈させ、環軸椎亜脱臼のリスクを増大させる。柔らかすぎるマットレスは腰が沈み込み、腰椎の側弯や回旋を促進する。PC作業での長時間の前屈は頚椎後弯増強と肩甲帯の筋緊張を招き、肩峰下インピンジメントを悪化させる。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 枕は中央がくぼんだ頚椎支持型を使用。マットレスはやや固め（体圧分散タイプ）。ベッドは電動タイプ（リクライニング・高さ調整）も有用。ベッド用手すりで起き上がりを補助。畳の部屋には座椅子またはリフトアップ式椅子。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="daily" data-keywords="仕事 PC パソコン マウス 休憩 30分 トラックボール キーボード" data-parts="手首 手指 肩 頚椎" data-activities="仕事">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">仕事（PC・書字）の工夫</div>
+            <div class="card-meta">
+                <span class="tag daily">生活動作</span>
+                <span class="tag hand">手指</span>
+                <span class="tag spine">脊柱</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">椅子の高さは膝が90度になる高さ。PC画面は目の高さに。マウス→トラックボール。30分ごとに立ち上がりストレッチ。ペンはグリップ付き太軸。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 長時間の前屈姿勢とマウス操作は頚椎・手関節への負担が大きいため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> マウス操作では手首が内旋・尺屈位に固定され、伸筋腱に持続的な張力がかかる。これにより遠位橈尺関節の滑膜炎が悪化し、尺骨頭の背側亜脱臼を促進する。前屈姿勢は頚椎後弯を増強し、肩甲帯の筋緊張を招く。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> ノートPCスタンドで画面を目の高さに。マウスはトラックボールまたは垂直型エルゴノミクスマウス。キーボードは手首サポート付き。ペンはグリップ付き太軸タイプ。昼休みに15分程度の仮眠。音声入力を活用。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="daily" data-keywords="掃除 洗濯 ハンディクリーナー リーチャー 使い捨て 物干し 座る" data-parts="手首 手指 肩 膝 股関節" data-activities="掃除 洗濯">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">掃除・洗濯の工夫</div>
+            <div class="card-meta">
+                <span class="tag daily">生活動作</span>
+                <span class="tag hand">手指</span>
+                <span class="tag lower">下肢</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">ハンディタイプの掃除機を使用。雑巾は使わずおしぼりや使い捨てシートで。部屋干しを活用。物干しの高さを調整。洗濯は前の晩に準備し、休憩しながら行う。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 絞り動作や高所への手の届きは手首・肩への負担が大きいため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 布巾の絞り動作は手関節の強い掌屈・尺偏位を伴い、MP関節への脱臼力を増大させる。高所への手の届き（肩外転90度以上）は回旋筋腱板への圧迫を増大させ、肩峰下インピンジメントを悪化させる。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> 雑巾→おしぼりまたは使い捨てホコリ取りシート。物干しは伸縮式または洗濯物を座って干せる高さに。ハンディクリーナーで軽い掃除機を使用。食器洗浄機を活用。ロボット掃除機の導入も検討。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="daily" data-keywords="更衣 靴下 ソックスエイド ボタンエイド 着衣エイド 座る" data-parts="股関節 膝 手指 肩" data-activities="更衣">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">更衣の工夫</div>
+            <div class="card-meta">
+                <span class="tag daily">生活動作</span>
+                <span class="tag lower">下肢</span>
+                <span class="tag selfhelp">自助具</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">深くかがまずに靴下を履く。ソックスエイド・ボタンエイド・着衣エイドを活用。座って靴下を履く。前開きの服を選ぶ。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ？</strong> 靴下を履く動作は股関節・膝関節の深屈曲を必要とし、手指の巧緻性も求められるため。</div>
+        <div class="mechanism-box"><strong>【メカニズム】</strong> 靴下を履く動作は股関節屈曲120度以上・膝関節深屈曲が必要で、RAではこれらの関節の不安定化や疼痛により困難になる。ボタン掛けは指尖の巧緻性が必要で、PIP関節への負荷が大きい。</div>
+        <div class="alt-box"><strong>代替案・工夫：</strong> ソックスエイド：板に靴下をかぶせ、足を入れて紐を引っ張る。ストッキングエイドも同様。ボタンエイド：ワイヤーをボタン穴に通し、ボタンを引っ掛けて引き抜く。着衣エイド：長柄のフックで衣服を引き寄せる。ブーツジャックで靴を脱ぐ。前開き・マジックテープの服を選ぶ。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<!-- Section: 変形別ガイド -->
+<div class="section-header" data-cats="deformity"><h2>🦴 変形別ガイド</h2></div>
+
+<div class="guide-card" data-cats="deformity" data-keywords="尺側偏位 ulnar drift MP関節 小指側 尺屈 伸筋腱 掌側関節包 弛緩" data-parts="手指 MP" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">尺側偏位（Ulnar Drift）</div>
+            <div class="card-meta">
+                <span class="tag deformity">変形</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">MP関節（中手指節関節）が小指側へ偏位する変形。握力のかかる動作で進行しやすい。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ起こるのか？</strong> ①滑膜炎によりMP関節の掌側関節包が弛緩し、伸筋腱が尺骨側にシフトする。②MP関節頭の解剖学的非対称性（尺骨側が大きい）により、伸筋腱は自然に尺骨側へ滑りやすい。③握力のかかる動作で小指側への偏位力が加わると、尺側脱臼を促進。④炎症を繰り返した関節は軟部組織が伸張され、関節の支持性が低下。</div>
+        <div class="alt-box"><strong>予防・対応：</strong> 小指側への動きを避ける。手首サポーター（リストサポーター）の着用。MUDスプリント（軟性：日中・夜間、硬性：夜間）。把持時は手のひら全体を使い、指でつかむ動作を避ける。重いものは両手で持ち、手首を中立位に保つ。</div>
+        <div class="product-box"><strong>スプリント：</strong> 軟性MUDスプリント（ウェットスーツ生地）、MP関節0°ポジション固定モデル（熱可塑性）、掌側セパレートモデル・背側カックアップモデル（複合変形用）。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="deformity" data-keywords="スワンネック変形 swan neck PIP 過伸展 DIP 屈曲 掌側板 伸筋腱" data-parts="手指 PIP DIP" data-activities="食事 書字 ボタン掛け">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">スワンネック変形（Swan Neck Deformity）</div>
+            <div class="card-meta">
+                <span class="tag deformity">変形</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">PIP関節（中節指節関節）が過伸展し、DIP関節（末節指節関節）が屈曲する変形。握拳が困難になる。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ起こるのか？</strong> ①PIP関節の過伸展とDIP関節の屈曲が生じる。②原因は多様：掌側板の弛緩、伸筋腱の側副靭帯の短縮、内在筋の拘縮など。③RAでは滑膜炎による関節包の弛緩が主因。④PIPが過伸展すると、指を握る際に「ジャムming」現象が生じ、握拳が困難になる。⑤巧緻動作（ボタン掛け、つまみ動作）に大きな影響。</div>
+        <div class="alt-box"><strong>予防・対応：</strong> PIP関節の過伸展を避ける（机の上で指をピンと伸ばす動作など）。指腹つまみを心がける（指尖つまみはPIPに過伸展力がかかる）。リングスプリント（3点支持）の装着：可動性のある変形に有効。PIP関節を軽く屈曲位に保つ装具の使用。ボタン掛け・書字などPIPに負荷がかかる作業を制限。</div>
+        <div class="product-box"><strong>スプリント：</strong> リングスプリント（3点支持・熱可塑性）、掌側リングスプリント（Palmar Ring）、背側リングスプリント（MPAP・掌側を開けたまま把持可能）、ストラップ型固定スプリント、金属製リングスプリント（Siris・日中のみ）。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="deformity" data-keywords="ボタニエール変形 boutonniere PIP 屈曲 DIP 過伸展 中央滑車 伸筋腱" data-parts="手指 PIP DIP" data-activities="食事 書字">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">ボタニエール変形（Boutonniere Deformity）</div>
+            <div class="card-meta">
+                <span class="tag deformity">変形</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">PIP関節が屈曲し、DIP関節が過伸展する変形。スワンネックとは逆のパターン。把持機能に影響。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ起こるのか？</strong> ①PIP関節の屈曲とDIP関節の過伸展が生じる。②中央滑車（伸筋腱の中央部）の断裂または弛緩が主因。③滑膜炎により伸筋腱装置が破壊され、側副腱がPIP関節の横を滑り込んで側方へ偏位する。④結果として、伸筋腱の力がDIPに伝達され過伸展が生じ、PIPは屈曲位に固定される。⑤スワンネックとは逆の変形。</div>
+        <div class="alt-box"><strong>予防・対応：</strong> PIP関節の屈曲を避ける（長時間の屈曲位保持を防ぐ）。伸筋腱保護のため、PIPを伸展位に保つ装具の使用。早期（可動性がある段階）からのスプリント治療が有効。固定化した変形に対してはスプリント効果が限定的なため、早期介入が重要。</div>
+        <div class="product-box"><strong>スプリント：</strong> 背側スプリント（PIP伸展位保持・早期に効果的）、掌側スプリント（PIP屈曲制限・DIP過伸展制御）、金属製指装具（Sirisなど・日中のみ）。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="deformity" data-keywords="母指CM関節変形 母指 中手骨 内転 側方不安定 OKポーズ つまみ" data-parts="母指 CM関節" data-activities="食事 調理 更衣">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">母指CM関節変形</div>
+            <div class="card-meta">
+                <span class="tag deformity">変形</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">母指の中手骨（第一中手骨）が掌側内転・外転位に変形。つまみ動作に大きな影響。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ起こるのか？</strong> ①母指の中手骨が掌側内転・外転位に変形する。②CM関節の滑膜炎により関節包が弛緩し、側方靭帯が伸張する。③母指は日常生活で反復して使用されるため、関節の不安定性やアライメント不良がある場合、生活動作に伴う機械的負荷が変形を促進。④つまみ動作（指尖つまみ・指腹つまみ）に大きな影響。⑤OKポーズができない・角張った形状になることがある。</div>
+        <div class="alt-box"><strong>予防・対応：</strong> 側方つまみを避け、指腹つまみを心がける。母指サポーター（CM Thumb Fitなど）の使用。母指CM関節装具：母指中手骨の内転を抑え、安静位に保つ。つまみ動作時のIP関節のアライメントと負荷方向を確認。</div>
+        <div class="product-box"><strong>装具：</strong> 母指CM関節装具（軟性・硬性・いずれも母指中手骨の内転抑制）、CMバンド（硬性既製品・母指の疼痛軽減）、CMシリコーン（硬性既製品・シリコーンゴム製ソケット）、サムフィット・CM（立体縫製構造・内蔵パッド・ステー）。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="deformity" data-keywords="頚椎亜脱臼 AAS 環軸椎 横靭帯 前屈 回旋 脊髄 延髄 四肢麻痺" data-parts="頚椎" data-activities="就寝 起床 全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">頚椎亜脱臼（AAS：環軸椎前方亜脱臼）</div>
+            <div class="card-meta">
+                <span class="tag deformity">変形</span>
+                <span class="tag spine">脊柱</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">第1・2頚椎間の横靭帯弛緩により前方亜脱臼を生じる。前屈・回旋で神経症状を誘発する危険性。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ起こるのか？</strong> ①第1頚椎（環椎）と第2頚椎（軸椎）間の横靭帯が炎症により弛緩し、環軸椎前方亜脱臼（AAS）を生じる。②頚椎病変は下位より上位頚椎に多く、環軸椎前方亜脱臼の頻度が高い。③前屈や回旋運動で脊髄や延髄が圧迫され、四肢麻痺や呼吸障害をきたす危険性がある。④頚椎カラーは鎮痛効果はあるが、進行抑制効果は確認されていないため、動作の制限が重要。</div>
+        <div class="alt-box"><strong>予防・対応：</strong> 首をまっすぐ保つ・前屈・回旋を避ける。枕は低め・小さめ（中央がくぼんだ形状推奨）。やや固めのマットレス。頚椎カラー（ヘッドマスターカラーなど）：鎮痛目的で処方されることがある。定期的な頚椎X線評価が必要。手術が必要な場合もあるため、神経症状があれば速やかに受診。</div>
+        <div class="product-box"><strong>装具：</strong> ヘッドマスターカラー（屈曲制限・環軸椎亜脱臼の進行予防目的）、フィラデルフィアカラー（より強い固定力）、ソフトカラー（軽度の鎮痛目的）、ハローベスト（最も強い固定力だが装着が煩雑）。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="deformity" data-keywords="手関節 遠位橈尺関節 尺骨頭 背側亜脱臼 伸筋腱断裂 小指 環指 中指" data-parts="手首 遠位橈尺関節" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">手関節・遠位橈尺関節変形・伸筋腱断裂</div>
+            <div class="card-meta">
+                <span class="tag deformity">変形</span>
+                <span class="tag hand">手首</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">滑膜炎進行で尺骨頭が背側亜脱臼し、伸筋腱が摩耗・断裂する。小指→環指→中指の順に進行。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ起こるのか？</strong> ①滑膜炎が進行し、関節面が破壊され、尺骨頭が不安定になると背側へ亜脱臼をきたす。②亜脱臼した尺骨頭は遠位橈尺関節直上を通過する指伸筋腱に対して機械的な摩耗を与える。③加えて滑膜炎による化学的な炎症が合わさって伸筋腱が同部で断裂することがある。④最初は小指が伸展不能に陥り、続いて環指・中指の順に進行するパターンが一般的。⑤断裂腱が多数指になるほど再建には困難を伴うため、早期の対応が重要。</div>
+        <div class="alt-box"><strong>予防・対応：</strong> 手関節の尺側への動きを避ける。リストサポーター（ネオプレーンなど布製）で手関節を支持。手関節背屈装具：手関節の変形がある場合に処方。遠位橈尺関節での回旋時の痛みがあれば、回内・回外運動を制限。伸筋腱断裂が始まったら早期の再建術を検討。</div>
+        <div class="product-box"><strong>装具：</strong> リストサポーター（布製・ネオプレーン・可動範囲を許容）、手関節背屈装具（熱可塑性プラスチック・変形あり）、オーダーメイド手関節装具（しっかりとした固定が必要な場合）。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<!-- Section: リウマチ体操 -->
+<div class="section-header" data-cats="exercise"><h2>🤸 リウマチ体操</h2></div>
+
+<div class="guide-card" data-cats="exercise" data-keywords="体操 注意事項 医師 相談 痛み 頚椎 回数 頻度 温浴" data-parts="全身" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">体操の注意事項・基本ルール</div>
+            <div class="card-meta">
+                <span class="tag exercise">体操</span>
+                <span class="tag principle">基本原則</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">医師の指示を受けてから開始。痛みが強い関節はとばす。頚椎運動は原則として行わない。温浴後に行うと効果的。1日1〜2回・各5〜10回を目安。</div>
+    <div class="card-detail">
+        <div class="point-box"><strong>運動前に必ず確認：</strong><br>・医師の説明と指示を受けてください ・原則として頸椎運動はしません ・痛みが強い関節運動はとばしてください ・立てないときは椅子に座って行ってください</div>
+        <div class="point-box"><strong>運動の頻度・回数：</strong><br>・頻度の目安：1日1〜2回 ・回数の目安：各5回程度（状態に応じて調整） ・温浴の後など関節をあたためた後に行うと運動がしやすく効果的です ・運動は正しい姿勢で、勢いや反動はつけずにゆっくりと行いましょう</div>
+        <div class="point-box"><strong>重要なポイント：</strong><br>・運動の量は翌日に痛みや疲れを残さない程度を目安にします ・痛みが何時間も続き、腫れが増した場合は運動量を減らしましょう ・関節や筋肉の軽い痛みや軽い疲労感はあまり気にする必要はありません ・運動は根気よく、無理をしない程度に毎日続けて行いましょう ・大きな関節から小さい関節へと動かしていきます</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="exercise" data-keywords="指 握る 開く 指折り スポンジ 3秒 5秒 保持" data-parts="手指" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">手指の運動（握る・開く・指折り）</div>
+            <div class="card-meta">
+                <span class="tag exercise">体操</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">①指を大きく開く→3〜5秒保持 ②指を軽く握る→3〜5秒保持 ③親指から順に指を折る→小指から順に開く。スポンジなど柔らかいものを握るのも効果的。</div>
+    <div class="card-detail">
+        <div class="point-box"><strong>やり方：</strong><br>① 指を大きく開いたり握ったりした状態で、それぞれ3〜5秒間保持する<br>② 手のひらを正面に向けて、大きく広げる→指を握る<br>③ 親指から順番に指を折り、手を握っていく。全て握ったら、小指から順に指を開いていく<br>④ 指を動かすときは1から10まで数を数えながら行いましょう。なめらかに力をいれず、リラックスして行います</div>
+        <div class="alt-box"><strong>ポイント：</strong> スポンジなど柔らかいものを握ると負担が少ないです。痛みがある関節は無理に動かさず、できる範囲で構いません。手を正面に向けるのが難しい場合は、下ろした状態で行ってください。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="exercise" data-keywords="手首 背屈 掌屈 左右 橈屈 尺屈 3秒 5秒" data-parts="手首" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">手首の運動（背屈・掌屈・左右）</div>
+            <div class="card-meta">
+                <span class="tag exercise">体操</span>
+                <span class="tag hand">手首</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">①手首を上にそらす（背屈）→3〜5秒保持 ②手首を下に曲げる（掌屈）→3〜5秒保持 ③手首を左右に動かす（橈屈・尺屈）。机の上で行っても構いません。</div>
+    <div class="card-detail">
+        <div class="point-box"><strong>やり方：</strong><br>① 手のひらを下に小さく前に構えてから、手を下にたらす（掌屈）→手を上にそらせます（背屈）<br>② 手首を軸にして、手のひらを上下に動かします<br>③ 手を水平にして、小指側へ曲げたり、親指側に曲げたりする（尺屈・橈屈）<br>④ それぞれ3〜5秒間保持します</div>
+        <div class="alt-box"><strong>ポイント：</strong> 尺側偏位のある方は、小指側への動き（尺屈）を控えめにしてください。机の上で行っても構いません。痛みがある場合は無理に曲げず、できる範囲で行いましょう。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="exercise" data-keywords="前腕 回内 回外 手のひら 上 下 5秒 10秒" data-parts="手首 肘" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">前腕の回転運動（回内・回外）</div>
+            <div class="card-meta">
+                <span class="tag exercise">体操</span>
+                <span class="tag upper">肘</span>
+                <span class="tag hand">手首</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">小さく前にならえをした状態で、手のひらを上に向けたり下に向けたりするように前腕を回す。それぞれ5〜10秒間保持。</div>
+    <div class="card-detail">
+        <div class="point-box"><strong>やり方：</strong><br>① 小さく前にならえをした状態で、手のひらを上に向ける（回外）→5〜10秒保持<br>② 手のひらを下に向ける（回内）→5〜10秒保持<br>③ ゆっくりと無理をしない範囲、速度で行います</div>
+        <div class="alt-box"><strong>ポイント：</strong> 遠位橈尺関節に痛みがある場合は、無理をせず小さな動きから始めましょう。指を立てることが難しい場合は、手のひらを裏表にかえすように行うとよいでしょう。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="exercise" data-keywords="肘 屈伸 伸ばす 曲げる 紐 5秒 10秒" data-parts="肘" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">肘の屈伸</div>
+            <div class="card-meta">
+                <span class="tag exercise">体操</span>
+                <span class="tag upper">肘</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">①肘を前へ伸ばす→5〜10秒保持 ②指先が肩に触れるように曲げる→5〜10秒保持。紐を手首に掛け、左右交互に前後方向へ動かしても効果的。</div>
+    <div class="card-detail">
+        <div class="point-box"><strong>やり方：</strong><br>① 肘を前へ伸ばす→5〜10秒保持<br>② 指先が肩に触れるように肘を曲げる→5〜10秒保持<br>③ 紐を手首に掛け、左右交互に前後方向へ動かした状態で、それぞれ5〜10秒保持しても効果的です</div>
+        <div class="alt-box"><strong>ポイント：</strong> 痛みがある場合は無理に曲げず、できる範囲で行いましょう。勢いや反動はつけずにゆっくりとした動作を心がけましょう。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="exercise" data-keywords="肩 上げ下げ ねじる 腕を上げる 肩甲骨 3秒 5秒 10秒" data-parts="肩" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">肩の運動（上げ下げ・ねじる・腕を上げる）</div>
+            <div class="card-meta">
+                <span class="tag exercise">体操</span>
+                <span class="tag upper">肩</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">①肩をゆっくり上げ下げ（耳に近づけるように） ②小さく前にならえから腕を上げる→5〜10秒保持 ③肩をねじる（外側・内側）。息を止めずに行う。</div>
+    <div class="card-detail">
+        <div class="point-box"><strong>やり方：</strong><br>① 肩を上げ下げする：ゆっくり肩を耳に近づけるように上げます→ゆっくり肩を下ろします。体操中は息を止めずに行いましょう<br>② 腕を上げる運動：前にならえをした状態で、5〜10秒保持。この位置より上方・側方へも運動を行う<br>③ 肩をねじる：小さく前にならえの構えから、親指を立てて軽くこぶしをにぎり、手のひらが上に向くように外側に回す→手のひらが下に向くように内側に回す。それぞれ3〜5秒保持</div>
+        <div class="alt-box"><strong>ポイント：</strong> 肩の運動は肩甲骨の動きも大切です。痛みがある場合は、できる範囲で構いません。途中で休憩をとりながら行いましょう。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="exercise" data-keywords="下肢 股関節 膝 伸ばす 閉じる 足首 ポンプ 回す" data-parts="股関節 膝 足関節" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">下肢・足首の運動</div>
+            <div class="card-meta">
+                <span class="tag exercise">体操</span>
+                <span class="tag lower">下肢</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">①膝を伸ばす運動（座ったまま） ②股関節を閉じる運動（仰向け） ③足首を上げ下げする（ポンプ運動） ④足首を回す運動。</div>
+    <div class="card-detail">
+        <div class="point-box"><strong>やり方：</strong><br>① 膝を伸ばす運動：座ったままで膝を伸ばす→5〜10秒保持<br>② 股関節を閉じる運動：仰向けで足を閉じる動作<br>③ 足首を上げ下げする：つま先を自分の方に引く（背屈）→下に下げる（底屈）。ポンプ運動として血液の流れを良くする<br>④ 足首を回す：くるくると円を描くように回す</div>
+        <div class="alt-box"><strong>ポイント：</strong> 立てないときは椅子に座って行ってください。足首のポンプ運動は血液の流れを良くし、下肢の浮腫予防にもなります。就寝前や起床時に行うと効果的です。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="exercise" data-keywords="運動 スケジュール 朝 午後 入浴後 就寝前 毎日" data-parts="全身" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">運動のスケジュール例</div>
+            <div class="card-meta">
+                <span class="tag exercise">体操</span>
+                <span class="tag principle">基本原則</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">朝（足首ポンプ・指の握り開き）、午前中（肩・肘）、午後・入浴後（全関節体操）、就寝前（足首ポンプ・指の握り開き）の1日の流れ。</div>
+    <div class="card-detail">
+        <div class="point-box"><strong>朝（起床時）：</strong><br>・ベッドの上で足首のポンプ運動（10回）<br>・指の握り開き（5回）<br>・手首の上下運動（5回）</div>
+        <div class="point-box"><strong>午前中：</strong><br>・肩の上げ下げ（5回）<br>・肘の屈伸（5回）</div>
+        <div class="point-box"><strong>午後または入浴後（推奨）：</strong><br>・全関節のリウマチ体操（各5〜10回）<br>・前腕の回転運動<br>・肩をねじる運動<br>・腕を上げる運動</div>
+        <div class="point-box"><strong>就寝前：</strong><br>・足首のポンプ運動（10回）<br>・指の握り開き（5回）</div>
+        <div class="why-box"><strong>重要：</strong> 痛みが強い関節運動はとばしてください。頚椎運動は原則として行わない。翌日に痛みや疲れが残る場合は運動量を減らす。無理をしない程度に毎日続けることが大切です。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<!-- Section: スプリント・装具 -->
+<div class="section-header" data-cats="splint"><h2>🩹 スプリント・装具</h2></div>
+
+<div class="guide-card" data-cats="splint" data-keywords="MUDスプリント 尺側偏位 軟性 硬性 MP関節 掌屈 亜脱臼 ウェットスーツ" data-parts="手指 MP 手首" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">MUDスプリント（尺側偏位防止スプリント）</div>
+            <div class="card-meta">
+                <span class="tag splint">スプリント</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">MP関節の尺側偏位を予防・抑制するスプリント。軟性（日中・夜間）と硬性（夜間）がある。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>適応：</strong> 尺側偏位のみの場合→軟性MUDスプリント。掌屈・掌側亜脱臼を伴う場合→硬性MP関節0°ポジション固定モデル。尺屈＋尺側移動＋掌屈の複合変形→掌側セパレートモデル・背側カックアップモデル。</div>
+        <div class="mechanism-box"><strong>【作製の考え方】</strong> 「炎症の状態」「関節の安定性」「軟部組織の柔軟性」の3軸を評価して選択。尺側偏位防止スプリントでは、変形の進行予防のみを目的とするのではなく、活動や参加を維持しながら継続して使用できることが重要。</div>
+        <div class="product-box"><strong>種類・素材：</strong><br>・軟性MUDスプリント：ウェットスーツ生地など軟性素材。作業時用・安静時用。尺屈のみ・尺屈＋手関節痛<br>・硬性MP関節0°ポジション固定：熱可塑性スプリント材。掌屈・掌側亜脱臼および脱臼<br>・動的MPハンドスプリント：軟性素材。尺屈＋尺側移動＋手関節痛<br>・掌側セパレートモデル・背側カックアップモデル：熱可塑性スプリント材。尺屈＋尺側移動＋掌屈・亜脱臼</div>
+        <div class="alt-box"><strong>注意事項：</strong> 装着時に手指の運動制限が生じやすく、防水ではないため夜間スプリントとして使用されることが多い。硬性の場合は夜間装着、軟性の場合は日中または夜間装着。ライフステージや社会参加を見据え、作業時・活動時の装着に配慮したデザインが求められる。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="splint" data-keywords="リングスプリント 3点支持 スワンネック PIP 過伸展 掌側 背側 MPAP ストラップ" data-parts="手指 PIP DIP" data-activities="食事 書字 ボタン掛け">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">リングスプリント（3点支持）</div>
+            <div class="card-meta">
+                <span class="tag splint">スプリント</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">可動性を有するスワンネック変形に対して、PIP関節の過伸展を予防し、巧緻動作能力を改善するスプリント。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>適応：</strong> 可動性を有するスワンネック変形に対して巧緻動作能力の改善が報告されている。ボタニエール変形の早期（可動性のある段階）にも使用可能だが、PIPの可動性が限定的な場合は効果が減少。</div>
+        <div class="product-box"><strong>種類・素材：</strong><br>・掌側リングスプリント（Palmar Ring）：fingertips prehension（指尖つまみ）を最適化。日中・夜間使用可能<br>・背側リングスプリント（MPAP）：掌側を開けたまま把持可能。日中作業時に使用。ストラップで背側への接触を維持<br>・ストラップ型固定スプリント：PIP過伸展予防・側方動揺性対応。支柱の方向を変えて調整<br>・金属製リングスプリント（Siris）：日中のみ使用。金属製で耐久性が高い<br>・素材：熱可塑性プラスチック（ロータイプ2mm Taylor Splint、Redifitなど）、金属、シリコン</div>
+        <div class="alt-box"><strong>注意事項：</strong> リングスプリントの厚みが隣接指の尺側偏位を助長しないように確認が必要。スプリントがPIP関節の炎症を悪化させる可能性があるため、装着感を確認。PIP関節の屈曲が制限されている場合は、手機能が低下する可能性がある。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="splint" data-keywords="母指CM関節装具 母指 内転 サムフィット CMバンド CMシリコーン サポーター" data-parts="母指 CM関節" data-activities="食事 調理 更衣">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">母指CM関節装具</div>
+            <div class="card-meta">
+                <span class="tag splint">スプリント</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">母指中手骨の内転を抑え、安静位に保つ装具。軟性・硬性の両方がある。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>適応：</strong> 母指CM関節症・母指の疼痛・側方不安定。母指中手骨の内転を抑え、安静位に保つことが目的。</div>
+        <div class="product-box"><strong>種類：</strong><br>・母指CM関節装具（軟性・硬性）：いずれも母指中手骨の内転を抑え、安静位に保つ<br>・CMバンド（硬性既製品）：母指の運動制限・長母指外転筋腱の圧迫。疼痛軽減目的<br>・CMシリコーン（硬性既製品）：シリコーンゴム製ソケットを簡易ベルトで母指に装着。CM関節の可動域制限で疼痛軽減<br>・サムフィット・CM：立体縫製構造・内蔵パッド・ステーによる支持。生活動作を妨げにくい装着</div>
+        <div class="alt-box"><strong>注意事項：</strong> つまみ動作時のIP関節のアライメントと負荷方向を確認。側方つまみを避け、指腹つまみを心がける。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="splint" data-keywords="リストサポーター 手関節 背屈装具 ネオプレーン 熱可塑性 遠位橈尺関節" data-parts="手首 遠位橈尺関節" data-activities="全般">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">手関節装具（リストサポーター・背屈装具）</div>
+            <div class="card-meta">
+                <span class="tag splint">スプリント</span>
+                <span class="tag hand">手首</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">手関節の疼痛・不安定性・変形に対する装具。初期は布製サポーター、変形進行後は硬性装具。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>適応：</strong> 関節破壊の少ない初期→リストサポーター（ネオプレーン素材）。手関節の変形がある場合→手関節背屈装具（熱可塑性プラスチック）。遠位橈尺関節での回旋時の痛み軽減にも有効。</div>
+        <div class="product-box"><strong>種類：</strong><br>・リストサポーター（布製）：ネオプレーン素材。ある程度の可動範囲を許容。初期に処方<br>・手関節背屈装具：熱可塑性プラスチック素材。手関節の変形がある場合に処方<br>・オーダーメイド手関節装具：しっかりとした固定が必要な場合<br>・既製軟性手関節装具：支持性のあるタイプ。疼痛軽減目的</div>
+        <div class="alt-box"><strong>注意事項：</strong> 手関節固定装具は動作時疼痛を軽減する可能性があるが、巧緻性や作業速度を低下させる場合がある。遠位橈尺関節での回旋時の痛みがあれば、回内・回外運動を制限。尺骨頭の背側亜脱臼がある場合は、伸筋腱断裂予防のため早期対応が必要。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="splint" data-keywords="頚椎カラー ヘッドマスター フィラデルフィア ソフトカラー ハローベスト 環軸椎 亜脱臼" data-parts="頚椎" data-activities="就寝 起床">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">頚椎装具（カラー）</div>
+            <div class="card-meta">
+                <span class="tag splint">スプリント</span>
+                <span class="tag spine">脊柱</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">環軸椎亜脱臼の進行予防・神経症状の発現防止・鎮痛目的で使用。固定力の強さで種類を選ぶ。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>適応：</strong> 環軸椎前方亜脱臼（AAS）の進行予防・神経症状の発現防止・鎮痛目的。</div>
+        <div class="product-box"><strong>種類：</strong><br>・ヘッドマスターカラー：屈曲制限の頚椎カラー。環軸椎亜脱臼の進行予防・神経症状の発現防止目的<br>・フィラデルフィアカラー：より強い固定力。装着が煩雑<br>・ソフトカラー：軽度の鎮痛目的<br>・ハローベスト：最も強い固定力だが装着が煩雑で使用感が悪い</div>
+        <div class="alt-box"><strong>重要な注意事項：</strong> 頚椎カラーは鎮痛効果はあるが、環軸椎亜脱臼の進行抑制効果は確認されていない。動作の制限（前屈・回旋の回避）が最も重要。定期的な頚椎X線評価が必要。手術が必要な場合もあるため、神経症状（四肢麻痺・呼吸障害など）があれば速やかに受診。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="splint" data-keywords="肘関節装具 支柱 プラスチック 膝関節 足関節 リウマチ靴 インソール 足挿板" data-parts="肘 膝 足関節 足趾" data-activities="移動">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">その他の装具（肘・膝・足関節）</div>
+            <div class="card-meta">
+                <span class="tag splint">スプリント</span>
+                <span class="tag upper">肘</span>
+                <span class="tag lower">下肢</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">肘関節の不安定性、膝関節の疼痛、足部変形に対する装具。疼痛軽減・歩行速度の改善が報告されている。</div>
+    <div class="card-detail">
+        <div class="product-box"><strong>種類：</strong><br>・肘関節装具：軟性支柱付き肘装具（疼痛・不安定性）、プラスチック性肘継手付き固定装具（進行した動揺関節・術後固定）<br>・膝関節装具：膝関節の不安定性や疼痛に対して<br>・足関節装具：足関節の不安定性や変形に対して<br>・リウマチ靴・足挿板（インソール）：足部変形に対する装具療法。疼痛軽減・歩行速度の改善が報告されている</div>
+        <div class="alt-box"><strong>注意事項：</strong> 装具の処方・作製は医師・作業療法士・義肢装具士に相談してください。オーダーメイドのインソールは義肢装具士（PO）に相談。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<!-- Section: 自助具・福祉用具 -->
+<div class="section-header" data-cats="selfhelp"><h2>🛠️ 自助具・福祉用具</h2></div>
+
+<div class="guide-card" data-cats="selfhelp" data-keywords="オープナー ペットボトル 缶 プルタブ 開封 滑り止めシート ゴム シリコン" data-parts="手指 手首" data-activities="開封 調理">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">ペットボトル・缶オープナー・滑り止めシート</div>
+            <div class="card-meta">
+                <span class="tag selfhelp">自助具</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">ペットボトルのキャップや缶のプルタブを軽い力で開封できる。滑り止めシートは瓶の蓋やドアノブにも使える。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ必要？</strong> ペットボトルのキャップや缶のプルタブは、指先に強い力を集中させる動作で、MP関節の尺側偏位力を増大させます。握力低下や手指変形があると開封が困難になり、無理な力加減で関節を損傷するリスクがあります。</div>
+        <div class="product-box"><strong>種類・製品例：</strong><br>・携帯用オープナー：小型軽量・100円ショップでも入手可能。プラスチック製<br>・マルチオープナー：プルタブ・栓抜き・テープカット・インナーキャップ対応。製品例：キャットマルチオープナー、eg（アンリミット・ジャパン）<br>・らくらく実感ペットボトル＆缶オープナー（ダイイチ）：ペットボトルとプルトップを開ける<br>・吸盤式オープナー：冷蔵庫などに固定し、両手でボトルを回すだけ<br>・スマホケース一体型：外出時の開栓に便利<br>・滑り止めシート：瓶の蓋に巻き付けて回す、ドアノブに巻いて回す。バッグ内に1枚入れておくと便利</div>
+        <div class="alt-box"><strong>入手方法：</strong> 100円ショップ、ホームセンター、インターネット、通販カタログ、リウマチ友の会、病院売店など。ゴム製・シリコン製は滑り止め効果もある。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="selfhelp" data-keywords="太柄スプーン フォーク 曲げられる 箸ぞうくん バルーン 食器 軽量 両手持ち コップ" data-parts="手指 PIP DIP" data-activities="食事">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">太柄スプーン・フォーク・曲げられるタイプ・軽量食器</div>
+            <div class="card-meta">
+                <span class="tag selfhelp">自助具</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">細い柄の食器は手指の屈筋群に大きな負担をかける。太い柄（オペロングリップの原理）で弱い握力でも安定して把持できる。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ必要？</strong> 細い柄の食器は手指の屈筋群に大きな負担をかけ、MP関節への脱臼力を増大させます。太い柄を持つことで、弱い握力でも安定して把持でき、手関節の負担を軽減します（オペロングリップの原理）。曲げられるタイプは手首の可動域制限に対応できます。</div>
+        <div class="product-box"><strong>種類・製品例：</strong><br>・太柄スプーン・フォーク：既製品のほか、グリップを巻いて柄を太くする方法もある<br>・曲げられるフォーク・スプーン：金属芯入りで手首の自然な角度に合わせて曲げられる<br>・バルーンスプーン・フォーク：前後左右自由に向きが変えられる<br>・箸ぞうくん：軽量で簡単な指の動きだけで使用できる自助箸<br>・ばね箸：ばねの力で開閉を補助<br>・形状記憶グリップ（フォーク）：グリップを装着して柄を太くする<br>・軽量食器：軽量磁器またはプラスチック製。フチが高く、底が滑りにくいものを選ぶ<br>・両手持ちコップ：両手で包むように持てる大きさのマグカップ<br>・食器すべり止めマット：机の上に敷いて食器の滑りを防止</div>
+        <div class="alt-box"><strong>入手方法：</strong> 福祉用具販売店、インターネット、リウマチ友の会、百貨店、ホームセンター。くるくるシリコングリップは100円ショップや通販で入手可能。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="selfhelp" data-keywords="UDグリップ包丁 まな板 バー シリコントング 両手鍋 カット済み レンジ" data-parts="手首 手指" data-activities="調理">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">UDグリップ包丁・まな板・シリコントング・両手鍋</div>
+            <div class="card-meta">
+                <span class="tag selfhelp">自助具</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">包丁のハンドル角度を調整でき、まな板のバーに先端を引っ掛けて小さな力で押し切れる。シリコントングは指先に力を入れず手全体で挟める。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ必要？</strong> 通常の包丁は手首の尺側偏位力を増大させ、押し切り動作で手関節に大きな負担がかかります。まな板にバーを付けることで、包丁の先端を固定し、小さな力で押し切ることができます。トングは指先に力を入れず、手全体で挟んで使えるため、指先の関節保護に有効です。</div>
+        <div class="product-box"><strong>種類・製品例：</strong><br>・UDグリップ包丁（ウカイ利器）：ハンドルの向き・角度が自由に調整できる。手術後握力のない人でも切ることができる<br>・まな板バー付き：包丁の先端をバーに引っ掛け、体重をかけて押し切る<br>・シリコントング：グリップは柔らかいシリコン製で手にフィット。軽い力で挟める<br>・両手鍋：手を差し込める程度の大きな取っ手のついたもの。手のひら全体を使って持てる</div>
+        <div class="alt-box"><strong>入手方法：</strong> 福祉用具販売店、インターネット、ホームセンター。UDグリップ包丁はウカイ利器などから購入可能。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="selfhelp" data-keywords="リーチャー マジックハンド 孫の手 着衣エイド 長柄ブラシ ドライヤースタンド" data-parts="肩 肘 手首 股関節 膝" data-activities="更衣 整容 入浴">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">リーチャー・マジックハンド・長柄ブラシ・ドライヤースタンド</div>
+            <div class="card-meta">
+                <span class="tag selfhelp">自助具</span>
+                <span class="tag upper">肩・肘</span>
+                <span class="tag lower">下肢</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">肩や肘の可動域制限で遠くに手が届かない、股関節・膝の制限で床に手が届かない場合に使用。リーチ（手が届く範囲）を補う。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ必要？</strong> 肩や肘の可動域制限で遠くに手が届かない、股関節・膝の可動域制限で床に手が届かない場合に使用します。高い位置にある窓の開閉、床に落ちた物の拾い上げ、洗濯物の取り出しなど、リーチ（手が届く範囲）を補います。</div>
+        <div class="product-box"><strong>種類・製品例：</strong><br>・リーチャー：先端のフックまたは吸盤で物を掴む。長さは30cm〜50cmが一般的。アルミ製リーチャー（短30cm／長50cm）<br>・マジックハンド（お助けハンド）：握ると先のアームが閉じるタイプ。軽量で扱いやすい<br>・孫の手：背中のかゆみ止めとしても使用可能。長柄タイプ（30cm〜50cm）<br>・着衣エイド：長柄のフックで衣服を引き寄せる<br>・長柄ブラシ：腕を高く上げずに髪がとかせる<br>・ドライヤースタンド：壁に固定して、手を使わずに髪を乾かせる</div>
+        <div class="alt-box"><strong>入手方法：</strong> 100円ショップ、ホームセンター、インターネット、福祉用具販売店、リウマチ友の会。軽いものを選ぶと手首の負担が少ないです。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="selfhelp" data-keywords="ソックスエイド ボタンエイド ストッキングエイド ブーツジャック 靴下 履く 脱ぐ" data-parts="股関節 膝 手指" data-activities="更衣">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">ソックスエイド・ボタンエイド・ストッキングエイド・ブーツジャック</div>
+            <div class="card-meta">
+                <span class="tag selfhelp">自助具</span>
+                <span class="tag lower">下肢</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">靴下を履く動作やボタン掛けを補助。深くかがまずに靴下を履け、指先の巧緻性がなくてもボタンが掛けられる。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ必要？</strong> 靴下を履く動作は股関節・膝関節の深屈曲を必要とし、手指の巧緻性も求められます。ソックスエイドは筒状の板に靴下をかぶせ、紐を引っ張るだけで履けます。ボタン掛けは指尖の巧緻性が必要で、PIP関節への負荷が大きいです。</div>
+        <div class="product-box"><strong>種類・製品例：</strong><br>・ソックスエイド：板に靴下をかぶせ、足を入れて紐を引っ張る。くつ下エイドも同様<br>・ストッキングエイド：ソックスエイドと同様の仕組みでストッキングも履ける<br>・ブーツジャック：かかとを引っ掛けて靴を脱ぐ（手指負担なし）<br>・ボタンエイド：ワイヤーをボタン穴に通し、先端の輪の中にボタンを引っ掛けて引き抜く。ビッググリップ・ボタンエイド<br>・着衣エイド：長柄のフックで衣服を引き寄せる</div>
+        <div class="alt-box"><strong>入手方法：</strong> 福祉用具販売店、インターネット、リウマチ友の会、介護用品店。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="selfhelp" data-keywords="シャワーチェア バスボード 浴槽台 手すり 滑り止めマット 長柄洗体ブラシ" data-parts="膝 股関節 手首 足関節" data-activities="入浴">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">シャワーチェア・バスボード・浴槽台・滑り止めマット</div>
+            <div class="card-meta">
+                <span class="tag selfhelp">自助具</span>
+                <span class="tag lower">下肢</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">立ち上がり動作と滑りやすい床は転倒リスクが高く、膝・股関節への負担が大きい。座って入浴し、安全に出入りする。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ必要？</strong> 浴槽からの立ち上がりは膝関節の深屈曲からの伸展が必要で、股関節にも大きな伸展トルクがかかります。RAでは筋力低下と関節不安定により、この動作で転倒リスクが高まる。浴室の滑りやすい床は、足関節の内反捻挫や大腿骨近位部骨折の危険性を増大させる。</div>
+        <div class="product-box"><strong>種類：</strong><br>・シャワーチェア：背もたれ・肘掛け付きで体を安定させる。高さ調整可能タイプが便利。やわらかシャワーチェア（コンパクト・座面広いゆったりタイプ）<br>・バスボード：浴槽の縁に渡してから腰掛けて浴槽に入るためのボード。股関節・膝への負担を減らす<br>・浴槽台：浴槽内に設置し、座って入浴できる<br>・浴槽用手すり：浴槽の縁に固定し、立ち座りを補助<br>・滑り止めマット：浴槽内・床用。吸盤付きで固定<br>・長柄洗体ブラシ：背中など手が届きにくい部位の洗浄に</div>
+        <div class="alt-box"><strong>入手方法・補助制度：</strong> ホームセンター、介護用品店、インターネット、福祉用具販売店。シャワーチェアやバスボードは介護保険の特定福祉用具購入（年間10万円上限）の対象になる場合があります。市町村の介護保険担当窓口にご相談ください。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="selfhelp" data-keywords="便座補高 ポータブルトイレ 温水洗浄便座 手すり 洋式 和式 リフォーム" data-parts="膝 股関節 腰椎" data-activities="排泄">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">便座補高・ポータブルトイレ・温水洗浄便座・手すり</div>
+            <div class="card-meta">
+                <span class="tag selfhelp">自助具</span>
+                <span class="tag lower">下肢</span>
+                <span class="tag spine">腰椎</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">和式便所や低い便座は膝関節の深屈曲と股関節の過度な屈曲を必要とし、立ち上がりも困難。補高・手すり・洋式化で負担を軽減。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ必要？</strong> 和式便所では膝関節の深屈曲（約120度）と股関節の過度な屈曲が必要で、関節包の後方短縮と軟骨圧迫を促進する。畳生活からの立ち上がりは股関節・膝関節に大きな伸展トルクがかかり、不安定な関節では脱臼リスクが増す。</div>
+        <div class="product-box"><strong>種類：</strong><br>・便座用補高：既存の便座の上に置くタイプ。立ち座りが楽になる<br>・温水洗浄便座：紙での拭き取り回数を減らせる<br>・手すり：便座の横に設置し、立ち上がりを補助<br>・ポータブルトイレ：寝室などに置き、夜間の移動を減らす<br>・和式→洋式リフォーム：根本的な解決策。介護保険の住宅改修にも該当する場合あり</div>
+        <div class="alt-box"><strong>入手方法・補助制度：</strong> ホームセンター、介護用品店、インターネット、福祉用具販売店。住宅改修（和式→洋式など）は介護保険の対象になる場合があります。市町村の介護保険担当窓口にご相談ください。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="selfhelp" data-keywords="杖 歩行器 シルバーカー フォアアームクラッチ 松葉杖 一本杖 インソール リウマチ靴" data-parts="膝 股関節 足関節 足趾" data-activities="移動">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">杖・歩行器・シルバーカー・インソール・リウマチ靴</div>
+            <div class="card-meta">
+                <span class="tag selfhelp">自助具</span>
+                <span class="tag lower">下肢</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">下肢関節の不安定性や疼痛がある場合、体重支持を補助することで関節負荷を軽減し、転倒を防ぐ。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ必要？</strong> 下肢関節の不安定性や疼痛がある場合、体重支持を補助することで関節負荷を軽減し、転倒を防ぎます。一本杖・松葉杖・肘支持型杖（フォアアームクラッチ）など、症状に応じた選択が重要です。</div>
+        <div class="product-box"><strong>種類：</strong><br>・一本杖：軽度の不安定や疼痛時。反対側の手に持つ<br>・松葉杖：より強い支持が必要な場合<br>・肘支持型杖（フォアアームクラッチ）：前腕で支持するため手首の負担が少ない<br>・歩行器：四輪タイプが移動しやすい。シート付きで座れるタイプも<br>・シルバーカー：買い物時の荷物運搬と歩行補助を兼ねる<br>・リウマチ靴：甲が高く、幅広で、足趾に余裕がある設計<br>・インソール（足挿板）：縦アーチを支持し、体重を分散。義肢装具士（PO）に相談し、オーダーメイドも検討</div>
+        <div class="alt-box"><strong>入手方法・補助制度：</strong> ホームセンター、介護用品店、インターネット、福祉用具販売店。介護保険のレンタル対象になる場合があります。リウマチ靴・インソールは義肢装具士（PO）の処方、リウマチ靴専門店で入手可能。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="selfhelp" data-keywords="グリップ補助 スポンジ シリコン 太柄 鉛筆 ペン 歯ブラシ くるくる" data-parts="手指 手首" data-activities="食事 書字 整容">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">グリップ補助具（スポンジ・シリコン巻き・太柄）</div>
+            <div class="card-meta">
+                <span class="tag selfhelp">自助具</span>
+                <span class="tag hand">手指</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">細いペン・スプーン・歯ブラシなどは握りにくく、手指の屈筋群に負担がかかる。グリップを太くすることで弱い握力でも安定して把持できる。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ必要？</strong> 細いペン・スプーン・歯ブラシなどは握りにくく、手指の屈筋群に負担がかかります。グリップを太くすることで、弱い握力でも安定して把持でき、MP関節への脱臼力を軽減します（オペロングリップの原理）。</div>
+        <div class="product-box"><strong>種類：</strong><br>・太柄スポンジ：スプーン・フォーク・歯ブラシ・ペンなどの柄に巻く<br>・くるくるシリコングリップ：シリコン製で滑り止め効果もある。スプーン・歯ブラシ・鉛筆に巻き付けて柄を太くできる<br>・形状記憶グリップ：フォーク・スプーンに装着可能<br>・太柄歯ブラシ：柄が太く握りやすい。電動歯ブラシ（音波タイプ）もおすすめ<br>・グリップ付き太軸ペン：字を書く動作を楽にする</div>
+        <div class="alt-box"><strong>入手方法：</strong> 100円ショップ、文房具店、ホームセンター、インターネット、福祉用具販売店。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="selfhelp" data-keywords="爪切り台 電動歯ブラシ 長柄ブラシ 洗髪 洗体 ドライヤースタンド 整容" data-parts="手指 手首 肩 股関節 膝" data-activities="整容">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">爪切り台・電動歯ブラシ・長柄ブラシ・ドライヤースタンド</div>
+            <div class="card-meta">
+                <span class="tag selfhelp">自助具</span>
+                <span class="tag hand">手指</span>
+                <span class="tag upper">肩</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">細い歯ブラシは握力を必要とし、爪切りは深くかがむ必要がある。自助具で負担を軽減する。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ必要？</strong> 細い歯ブラシは握力を必要とし、手関節の尺側偏位を促進します。電動歯ブラシは柄が太く、振動で磨けるため手首の負担を軽減します。爪切りは通常の姿勢では足の爪が切りにくく、股関節・膝関節の深屈曲が必要です。爪切り台は刃の向きが回転し、楽な姿勢で足の爪も切れます。</div>
+        <div class="product-box"><strong>種類：</strong><br>・爪切り台：刃の向きが回転・角度調整可能。座ったままで足の爪を切れる<br>・電動歯ブラシ：柄が太く、振動で磨けるため手首の負担軽減。音波タイプが手首の負担が少ない<br>・長柄ブラシ（洗髪・洗体用）：腕を高く上げずに髪がとかせる・背中が洗える<br>・ドライヤースタンド：壁に固定して、手を使わずに髪を乾かせる</div>
+        <div class="alt-box"><strong>入手方法：</strong> ドラッグストア、ホームセンター、インターネット、福祉用具販売店。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+<div class="guide-card" data-cats="selfhelp" data-keywords="ベッド 補高マット 手すり 座椅子 電動ベッド リフトアップ 布団 起居" data-parts="腰椎 膝 股関節" data-activities="就寝 起床">
+    <div class="card-header">
+        <div class="card-title-wrap">
+            <div class="card-title">ベッド・補高マット・手すり・座椅子</div>
+            <div class="card-meta">
+                <span class="tag selfhelp">自助具</span>
+                <span class="tag spine">腰椎</span>
+                <span class="tag lower">下肢</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-summary">布団生活は起床時の膝・股関節への負担が大きく、畳からの立ち上がりも困難。ベッドと補助具で負担を軽減。</div>
+    <div class="card-detail">
+        <div class="why-box"><strong>なぜ必要？</strong> 布団生活は起床時の膝・股関節への負担が大きく、畳からの立ち上がりも困難です。ベッドは起床動作を楽にし、補高マットは既存のベッドや畳の高さを調整します。手すりは立ち上がりを補助し、座椅子は畳生活でも楽な姿勢を保てます。</div>
+        <div class="product-box"><strong>種類：</strong><br>・ベッド：布団より起床時の負担が少ない。電動ベッド（リクライニング・高さ調整）も有用<br>・補高マット：床や畳の上に敷いて高さを確保<br>・ベッド用手すり：ベッドの横に設置し、起き上がりを補助<br>・座椅子：畳の部屋で使用。リクライニング機能付きがおすすめ<br>・リフトアップ式椅子：立ち上がりを電動で補助</div>
+        <div class="alt-box"><strong>入手方法・補助制度：</strong> 家具店、介護用品店、インターネット、福祉用具販売店。介護保険の住宅改修（手すり設置など）や福祉用具貸与・購入の対象になる場合があります。</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleCard(this)">詳細を見る ▼</button>
+</div>
+
+</div>
+
+<footer class="app-footer">
+    <p>本ガイドは日本リウマチ財団、日本リウマチ学会、新潟県立新発田病院リウマチセンター、<br>
+    臨床リウマチ、PubMed、JOSPT、HAS、リウマチ21.info、リウマチTea roomなどの公開情報を参考に作成しました。</p>
+    <p>個別の症状や状態に応じた対応については、必ず医療機関にご相談ください。</p>
+    <p style="margin-top:8px;">関節リウマチ 関節保護総合ガイド | 検索・フィルタ機能付きWebアプリ</p>
+</footer>
+
+</main>
+
+<script>
+// ===== Search & Filter Logic =====
+const searchInput = document.getElementById('searchInput');
+const resultCount = document.getElementById('resultCount');
+const catButtons = document.querySelectorAll('.filter-btn[data-cat]');
+const cardsGrid = document.getElementById('cardsGrid');
+const quickrefSection = document.getElementById('quickref-section');
+
+let currentCat = 'all';
+let currentSearch = '';
+
+function getSearchableText(card) {
+    const title = card.querySelector('.card-title')?.textContent || '';
+    const summary = card.querySelector('.card-summary')?.textContent || '';
+    const detail = card.querySelector('.card-detail')?.textContent || '';
+    const keywords = card.dataset.keywords || '';
+    const parts = card.dataset.parts || '';
+    const activities = card.dataset.activities || '';
+    return (title + ' ' + summary + ' ' + detail + ' ' + keywords + ' ' + parts + ' ' + activities).toLowerCase();
+}
+
+function updateVisibility() {
+    const cards = document.querySelectorAll('.guide-card');
+    const sectionHeaders = document.querySelectorAll('.section-header');
+    let visibleCount = 0;
+    const searchTerms = currentSearch.trim().split(/\s+/).filter(t => t.length > 0);
+
+    cards.forEach(card => {
+        const cardCats = (card.dataset.cats || '').split(' ');
+        const catMatch = currentCat === 'all' || cardCats.includes(currentCat);
+
+        let searchMatch = true;
+        if (searchTerms.length > 0) {
+            const text = getSearchableText(card);
+            searchMatch = searchTerms.every(term => text.includes(term));
+        }
+
+        if (catMatch && searchMatch) {
+            card.classList.remove('hidden');
+            visibleCount++;
+            // Highlight matching terms
+            if (searchTerms.length > 0) {
+                highlightTerms(card, searchTerms);
+            } else {
+                removeHighlights(card);
+            }
+        } else {
+            card.classList.add('hidden');
+            removeHighlights(card);
+        }
+    });
+
+    // Show/hide section headers based on visible cards after them
+    sectionHeaders.forEach(header => {
+        const cat = header.dataset.cats;
+        // Check if any visible card belongs to this section's category
+        let hasVisible = false;
+        if (currentCat === 'all' || currentCat === cat) {
+            cards.forEach(card => {
+                const cardCats = (card.dataset.cats || '').split(' ');
+                if (cardCats.includes(cat) && !card.classList.contains('hidden')) {
+                    hasVisible = true;
+                }
+            });
+        }
+        if (currentCat !== 'all' && currentCat !== cat) {
+            header.style.display = 'none';
+        } else if (searchTerms.length > 0) {
+            header.style.display = hasVisible ? '' : 'none';
+        } else {
+            header.style.display = '';
+        }
+    });
+
+    // Show/hide quickref based on category
+    if (currentCat === 'all' || currentCat === 'quickref' || currentCat === 'principle') {
+        if (searchTerms.length === 0) {
+            quickrefSection.style.display = '';
+        } else {
+            quickrefSection.style.display = 'none';
+        }
+    } else {
+        quickrefSection.style.display = 'none';
+    }
+
+    // Update result count
+    if (searchTerms.length > 0) {
+        resultCount.textContent = `「${currentSearch.trim()}」の検索結果: ${visibleCount}件`;
+    } else if (currentCat !== 'all') {
+        const catNames = {
+            'principle': '基本原則', 'hand': '手指・手首', 'upper': '肩・肘',
+            'lower': '下肢', 'spine': '脊柱', 'daily': '生活動作',
+            'deformity': '変形別', 'exercise': '体操', 'splint': 'スプリント・装具',
+            'selfhelp': '自助具・福祉用具', 'quickref': 'クイック参照'
+        };
+        resultCount.textContent = `${catNames[currentCat] || currentCat}: ${visibleCount}件`;
+    } else {
+        resultCount.textContent = `全項目を表示中 (${visibleCount}件)`;
+    }
+}
+
+function highlightTerms(card, terms) {
+    // Simple highlight by wrapping matching text in mark tags
+    // Only highlight in visible text elements
+    const textElements = card.querySelectorAll('.card-title, .card-summary');
+    textElements.forEach(el => {
+        if (el.dataset.originalText) {
+            el.innerHTML = el.dataset.originalText;
+        } else {
+            el.dataset.originalText = el.innerHTML;
+        }
+        let html = el.innerHTML;
+        terms.forEach(term => {
+            const regex = new RegExp('(' + escapeRegex(term) + ')', 'gi');
+            html = html.replace(regex, '<mark>$1</mark>');
+        });
+        el.innerHTML = html;
+    });
+}
+
+function removeHighlights(card) {
+    const textElements = card.querySelectorAll('.card-title, .card-summary');
+    textElements.forEach(el => {
+        if (el.dataset.originalText) {
+            el.innerHTML = el.dataset.originalText;
+            delete el.dataset.originalText;
+        }
+    });
+}
+
+function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Search input handler
+searchInput.addEventListener('input', (e) => {
+    currentSearch = e.target.value.toLowerCase();
+    updateVisibility();
+});
+
+// Category filter handler
+catButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        catButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
+        updateVisibility();
+    });
+});
+
+// Toggle card detail
+function toggleCard(btn) {
+    const card = btn.closest('.guide-card');
+    card.classList.toggle('expanded');
+    btn.textContent = card.classList.contains('expanded') ? '詳細を閉じる ▲' : '詳細を見る ▼';
+}
+
+// Expand all / Collapse all helpers
+function expandAll() {
+    document.querySelectorAll('.guide-card:not(.hidden)').forEach(card => {
+        card.classList.add('expanded');
+        const btn = card.querySelector('.toggle-btn');
+        if (btn) btn.textContent = '詳細を閉じる ▲';
+    });
+}
+
+function collapseAll() {
+    document.querySelectorAll('.guide-card').forEach(card => {
+        card.classList.remove('expanded');
+        const btn = card.querySelector('.toggle-btn');
+        if (btn) btn.textContent = '詳細を見る ▼';
+    });
+}
+
+// Keyboard shortcut: Ctrl/Cmd + F focuses search
+ document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+        e.preventDefault();
+        searchInput.focus();
+    }
+    // Escape clears search
+    if (e.key === 'Escape') {
+        searchInput.value = '';
+        currentSearch = '';
+        updateVisibility();
+        searchInput.blur();
+    }
+});
+
+// Initial count
+updateVisibility();
+</script>
+
+</body>
+</html>
